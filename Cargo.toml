@@ -1,0 +1,51 @@
+[package]
+name = "se3-playground"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wasm-bindgen = "0.2"
+js-sys = "0.3"
+console_error_panic_hook = "0.1"
+
+[dependencies.web-sys]
+version = "0.3"
+features = [
+  "Window",
+  "Document",
+  "Node",
+  "Element",
+  "HtmlElement",
+  "HtmlCanvasElement",
+  "HtmlInputElement",
+  "HtmlAnchorElement",
+  "EventTarget",
+  "Event",
+  "KeyboardEvent",
+  "MouseEvent",
+  "WheelEvent",
+  "WebGlRenderingContext",
+  "WebGlProgram",
+  "WebGlShader",
+  "WebGlBuffer",
+  "WebGlUniformLocation",
+  "DomRect",
+  "DomTokenList",
+  "console",
+  "Storage",
+  "HtmlTextAreaElement",
+  "Blob",
+  "Url",
+  "File",
+  "FileList",
+  "FileReader",
+]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"

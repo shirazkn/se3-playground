@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SE(3) Playground</title>
+  <link data-trunk rel="rust" />
+  <link data-trunk rel="css" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="left-panel">
+      <div id="tab-bar">
+        <button class="tab tab-active" id="tab-console">Console</button>
+        <button class="tab" id="tab-script">Script</button>
+      </div>
+
+      <div id="console-view" class="tab-view tab-view-active">
+        <div id="history"></div>
+        <div id="slider-panel"></div>
+        <div id="input-row">
+          <span class="prompt">▶</span>
+          <input id="console-input" type="text"
+                 placeholder="Rx(45) * T(1, 0, 0)"
+                 autocomplete="off" spellcheck="false" autofocus />
+        </div>
+      </div>
+
+      <div id="script-view" class="tab-view">
+        <div id="script-subheader">
+          <input id="script-name" type="text" placeholder="untitled" autocomplete="off" spellcheck="false" />
+          <div id="script-btns">
+            <button id="btn-run">run</button>
+            <button id="btn-save">save</button>
+            <button id="btn-load">load</button>
+            <button id="btn-new">new</button>
+          </div>
+        </div>
+        <textarea id="script-area" spellcheck="false" placeholder="% SE(3) script&#10;t = interval(-180, 180)&#10;def f(x) = Rx(x) * T(1,0,0)&#10;A = f(t)"></textarea>
+        <div id="script-saved-list"></div>
+      </div>
+    </div>
+
+    <input type="file" id="file-input" accept=".se3,.txt" style="display:none">
+
+    <div id="canvas-panel">
+      <canvas id="glcanvas"></canvas>
+      <div class="canvas-legend">
+        <span class="axis x">X</span>
+        <span class="axis y">Y</span>
+        <span class="axis z">Z</span>
+      </div>
+      <div class="canvas-hint">left-drag · scroll · right-drag to pan</div>
+    </div>
+  </div>
+</body>
+</html>
